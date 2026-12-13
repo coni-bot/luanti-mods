@@ -1,0 +1,7 @@
+[Extra Zoo]
+# Beim Betreten der Welt Tiere in der Naehe des Spielers spawnen (nur wenn zu wenige da sind)
+extrazoo_spawn_on_join (Beim Start spawnen) bool true
+# Tiere erscheinen langsam auch von selbst auf Grasbloecken
+extrazoo_natural_spawn (Natuerliches Spawnen) bool true
+# Falls die Tiere rueckwaerts laufen: aktivieren
+extrazoo_flip_direction (Laufrichtung umdrehen) bool false
