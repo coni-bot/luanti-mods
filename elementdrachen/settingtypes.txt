@@ -1,0 +1,9 @@
+[Elementdrachen]
+# Beim Betreten der Welt Drachen in der Naehe des Spielers spawnen (nur wenn zu wenige da sind)
+elementdrachen_spawn_on_join (Beim Start spawnen) bool true
+# Drachen erscheinen langsam auch von selbst (Feuer/Erde/Luft an Land, Wasser im Wasser)
+elementdrachen_natural_spawn (Natuerliches Spawnen) bool true
+# Alle Drachen greifen niemanden an - sie sind dann nur Landschaft und Anblick
+elementdrachen_peaceful (Friedliche Drachen) bool false
+# Falls die Drachen rueckwaerts laufen: aktivieren
+elementdrachen_flip_direction (Laufrichtung umdrehen) bool false

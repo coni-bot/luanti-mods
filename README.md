@@ -10,9 +10,17 @@ A small, personal collection of mods: one idea at a time, written in Lua, tested
 real Mineclonia install before it goes anywhere. Nothing here is a framework, a modpack or a
 port of someone else's work — just things that were missing while playing.
 
-The repository is currently in its **planning stage**. Ideas are collected in
-[`Plan.md`](Plan.md) and worked off one by one; the first mod has not been written yet, so
-`mods/` does not exist so far.
+Two mods exist so far:
+
+| Mod | What it adds |
+|---|---|
+| [`extrazoo/`](extrazoo) | Five peaceful animals (crystal hare, amber tortoise, glow moth, neon penguin, cloud sheep), each with its own `.obj` model and a simple homegrown AI. Chat command `/zoo`. |
+| [`elementdrachen/`](elementdrachen) | Four elemental dragons — fire, water, earth, air — with their own models, textures, particles and abilities: fire breath, extinguishing water jet, ground stomp, wind gust. Chat command `/drachen`. |
+
+Both are self-contained folders: drop one into `mods/` (or a world's `worldmods/`) and it runs.
+No dependency on the `mcl_mobs` framework, so a change in the game's mob API cannot break them.
+
+Ideas for what comes next are collected in [`Plan.md`](Plan.md).
 
 ## Why Mineclonia
 
@@ -28,20 +36,30 @@ Target runtime: **Luanti ≥ 5.10**, currently developed against 5.10.0 + Minecl
 
 1. **Idea** — added to the table in `Plan.md` with what it should do, which types it touches
    (node, item, tool, mob, gameplay tweak) and what it depends on.
-2. **Mod** — one folder per mod under `mods/<modname>/`, structured as
-   `init.lua`, `mod.conf`, `textures/`, `locale/`, `README.md`.
+2. **Mod** — one folder per mod in the repository root, structured as
+   `init.lua`, `mod.conf`, `settingtypes.txt`, `README.txt`, `models/`, `textures/`.
 3. **Test** — every mod is loaded by a headless Luanti server on a throwaway Mineclonia world
    before it is handed over. That catches Lua errors, unknown node names, missing textures and
-   recipe conflicts. What it cannot catch — how it looks, sounds and feels — gets checked in
-   the real game.
-4. **Ship** — the finished mod folder is zipped for a client-side install.
+   recipe conflicts. Creatures get a dedicated test mod (`tools/test_elementdrachen.sh`) that
+   also exercises spawn placement, `on_step` and the abilities with stand-in objects, because
+   the engine shuts entities down when no player is online. What headless cannot catch — how it
+   looks, sounds and feels — gets checked in the real game.
+4. **Ship** — the mod folder itself is the deliverable: copy `<modname>/` into the game's
+   `mods/` directory (or into a world's `worldmods/`). No archives in the repository.
 
 ## Layout
 
 ```
 Plan.md            idea collection + environment notes + conventions
-mods/<modname>/    one directory per mod (created with the first mod)
+extrazoo/          first mod: five peaceful animals
+elementdrachen/    second mod: four elemental dragons
+tools/             asset generator, model previewer, headless test runner
 ```
+
+Model and texture generation for the dragons is scripted: `tools/gen_elementdrachen_assets.py`
+writes the `.obj` meshes and the 64×64 texture atlases, `tools/preview_models.py` renders
+turnaround sheets with a small software rasterizer so the shapes can be checked without a
+graphical client.
 
 ## Requirements
 
@@ -52,7 +70,7 @@ mods/<modname>/    one directory per mod (created with the first mod)
 ## License
 
 Intended split, matching Mineclonia's own model: **code MIT, textures and other assets
-CC-BY-SA 4.0**. A `LICENSE` file will be added together with the first mod.
+CC-BY-SA 4.0**. Each mod's `README.txt` repeats the split for its own files.
 
 ## Links
 
