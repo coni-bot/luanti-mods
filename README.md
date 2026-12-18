@@ -56,7 +56,7 @@ elementdrachen/    second mod: four elemental dragons
 tools/             asset generator, model previewer, headless test runner
 ```
 
-Model and texture generation for the dragons is scripted: `tools/gen_elementdrachen_assets.py`
+Model and texture generation for the dragons is scripted: `tools/gen_elementdrachen_skin.py`
 writes the `.obj` meshes and the 64×64 texture atlases, `tools/preview_models.py` renders
 turnaround sheets with a small software rasterizer so the shapes can be checked without a
 graphical client.

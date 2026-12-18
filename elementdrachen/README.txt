@@ -38,8 +38,11 @@ EINSTELLUNGEN (Hauptmenue -> Einstellungen -> Elementdrachen)
   elementdrachen_flip_direction  falls die Drachen rueckwaerts laufen
 
 TECHNIK
-  Eigene .obj-Modelle (10 Einheiten = 1 Block) und 64x64-Texturen, keine
-  Abhaengigkeit von der Mobs-API. Feuer wird nie in die Welt gesetzt -
+  Eigene .obj-Modelle (10 Einheiten = 1 Block), aus verjuengenden Rohren
+  entlang einer Wirbelsaeule gebaut - kein Klotz-Stack, keine Schuppen:
+  256x256-Hautatlas mit Ledernarben, Falten und hellem Bauch, Membran-
+  fluegel mit Adern, Horner mit Wachstumsringen. Keine Abhaengigkeit von
+  der Mobs-API. Feuer wird nie in die Welt gesetzt -
   der Feuerdrache entzuendet nur Lebewesen, damit nichts abbrennt.
   Abhaengigkeiten sind optional: mcl_core, mcl_ocean, mcl_dye, mcl_fire,
   mcl_burning. Fehlt ein Mod, faellt der passende Drop weg.
