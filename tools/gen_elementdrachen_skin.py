@@ -320,21 +320,42 @@ def disc(mesh, center, normal, radius_x, radius_y, tex="eye", sides=10, dome=0.0
                  outward=normal)
 
 
+def merge_roll(dst, src, roll, pivot):
+    """Append `src` into `dst`, rotating it around the fore-aft (z) axis at `pivot`.
+
+    Used to give the wings a dihedral so their membrane stays visible from the
+    front and side instead of collapsing to a line.
+    """
+    ca, sa = math.cos(roll), math.sin(roll)
+    base = len(dst.verts)
+    for (x, y, z) in src.verts:
+        dx, dy = x - pivot[0], y - pivot[1]
+        dst.verts.append((pivot[0] + dx * ca - dy * sa,
+                          pivot[1] + dx * sa + dy * ca, z))
+    dst.uvs.extend(src.uvs)
+    for a, b, c, n in src.tris:
+        nx = n[0] * ca - n[1] * sa
+        ny = n[0] * sa + n[1] * ca
+        dst.tris.append((a + base, b + base, c + base, (nx, ny, n[2])))
+
+
 def wing(mesh, s, shoulder, elbow, wrist, tips, hip, sag=0.6, scallop=0.16,
-         arm_r=0.5, finger_r=0.16, panels=True, rim=True):
+         arm_r=0.5, finger_r=0.16, dihedral=15.0, rim=True):
     """One continuous bat wing.
 
     Leading edge = arm + outer finger, trailing edge = hip -> wingtip; the
     membrane between them is cambered and sags, with finger bones lying on top
     and a slim rim along the trailing edge. A single surface avoids the
-    "stack of triangles" look of per-panel wings.
+    "stack of triangles" look of per-panel wings. `dihedral` (degrees) raises
+    the wingtip so the membrane does not vanish edge-on.
     """
     pts = lambda p: (s * p[0], p[1], p[2])
     sh, el, wr, hp = pts(shoulder), pts(elbow), pts(wrist), pts(hip)
     tip_pts = [pts(t) for t in tips]
     outer = tip_pts[-1]
+    m = Mesh()
 
-    limb(mesh, [sh, el, wr], [arm_r * 1.2, arm_r, arm_r * 0.75], sides=9,
+    limb(m, [sh, el, wr], [arm_r * 1.2, arm_r, arm_r * 0.75], sides=9,
          tex="skin", n=12)
 
     nu, nw = 12, 8
@@ -362,21 +383,23 @@ def wing(mesh, s, shoulder, elbow, wrist, tips, hip, sag=0.6, scallop=0.16,
             p10, uv10 = grid[i][j + 1]
             p11, uv11 = grid[i + 1][j + 1]
             p01, uv01 = grid[i + 1][j]
-            mesh.quad(p00, p10, p11, p01, uv00, uv10, uv11, uv01)
+            m.quad(p00, p10, p11, p01, uv00, uv10, uv11, uv01)
 
     if rim:
         edge = [row[-1][0] for row in grid]
-        tube(mesh, edge, len(edge) - 1, lambda t: (0.085, 0.085), sides=5,
+        tube(m, edge, len(edge) - 1, lambda t: (0.085, 0.085), sides=5,
              tex="membrane", cap=False)
 
     # finger bones on top of the membrane (slightly raised so they read)
     for tp in tip_pts[:-1]:
         up = (tp[0], tp[1] + 0.18, tp[2])
-        limb(mesh, [vadd(wr, (0, 0.12, 0)), up], [finger_r, finger_r * 0.4],
+        limb(m, [vadd(wr, (0, 0.12, 0)), up], [finger_r, finger_r * 0.4],
              sides=6, tex="skin", n=8)
     # thumb claw at the wrist
-    blade(mesh, vadd(wr, (0, 0.15, 0.15)), vadd(wr, (0.3, 0.6, 1.3)), 0.13,
+    blade(m, vadd(wr, (0, 0.15, 0.15)), vadd(wr, (0.3, 0.6, 1.3)), 0.13,
           tex="horn")
+
+    merge_roll(mesh, m, math.radians(dihedral) * s, (sh[0], sh[1], 0.0))
     return grid
 
 
@@ -700,7 +723,7 @@ def dragon_feuer():
              wrist=(8.4, 12.6, -0.2),
              tips=[(12.4, 13.2, -9.0), (16.6, 13.4, -4.6), (14.6, 13.8, 1.6)],
              hip=(2.8, 8.8, -6.8), sag=0.95, scallop=0.18, arm_r=0.85,
-             finger_r=0.30)
+             finger_r=0.30, dihedral=11.0)
 
     for i in range(9):
         t = i / 8.0
@@ -903,7 +926,7 @@ def dragon_luft():
              wrist=(9.0, 11.4, -0.6),
              tips=[(14.0, 12.2, -9.6), (19.0, 12.6, -5.0), (16.4, 13.0, 1.4)],
              hip=(1.8, 7.6, -6.6), sag=0.8, scallop=0.2, arm_r=0.62,
-             finger_r=0.22)
+             finger_r=0.22, dihedral=13.0)
 
     for i in range(10):
         t = i / 9.0
