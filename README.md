@@ -16,8 +16,9 @@ Two mods exist so far:
 |---|---|
 | [`extrazoo/`](extrazoo) | Five peaceful animals (crystal hare, amber tortoise, glow moth, neon penguin, cloud sheep), each with its own `.obj` model and a simple homegrown AI. Chat command `/zoo`. |
 | [`elementdrachen/`](elementdrachen) | Four elemental dragons — fire, water, earth, air — with their own models, textures, particles and abilities: fire breath, extinguishing water jet, ground stomp, wind gust. Chat command `/drachen`. |
+| [`tierpark/`](tierpark) | Four animals — shark, mini turtle, flamingo, big lizard — that never spawn on their own: they come out of craftable spawn eggs right-clicked from the inventory. Chat command `/tiere`. |
 
-Both are self-contained folders: drop one into `mods/` (or a world's `worldmods/`) and it runs.
+All of them are self-contained folders: drop one into `mods/` (or a world's `worldmods/`) and it runs.
 No dependency on the `mcl_mobs` framework, so a change in the game's mob API cannot break them.
 
 Ideas for what comes next are collected in [`Plan.md`](Plan.md).
@@ -53,10 +54,12 @@ Target runtime: **Luanti ≥ 5.10**, currently developed against 5.10.0 + Minecl
 Plan.md            idea collection + environment notes + conventions
 extrazoo/          first mod: five peaceful animals
 elementdrachen/    second mod: four elemental dragons
+tierpark/          third mod: shark, mini turtle, flamingo, lizard (egg-spawned)
 tools/             asset generator, model previewer, headless test runner
 ```
 
-Model and texture generation for the dragons is scripted: `tools/gen_elementdrachen_skin.py`
+Model and texture generation is scripted: `tools/gen_elementdrachen_skin.py` (dragons),
+`tools/gen_tiere_assets.py` (tierpark) on top of the shared lofting kit `tools/meshkit.py`
 writes the `.obj` meshes and the 64×64 texture atlases, `tools/preview_models.py` renders
 turnaround sheets with a small software rasterizer so the shapes can be checked without a
 graphical client.

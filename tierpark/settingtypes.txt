@@ -1,0 +1,3 @@
+# Steuerung, in welcher Richtung die Modelle laufen.
+# Aendern, falls die Tiere rueckwaerts laufen.
+tierpark_flip_direction (Modelle um 180 Grad drehen) bool false
