@@ -24,14 +24,14 @@ local SPECIES = {
 	},
 	schildkroete = {
 		desc = "Mini-Schildkroete",
-		box = {-0.17, 0, -0.22, 0.17, 0.20, 0.22},
+		box = {-0.22, 0, -0.35, 0.22, 0.30, 0.35},
 		scale = 0.62, hp = 4, speed = 0.45, gravity = 10, swim = true,
 		walk = {3, 8}, idle = {3, 9},
 		drops = {"mcl_core:sand", "mcl_ocean:seagrass"},
 	},
 	flamingo = {
 		desc = "Flamingo",
-		box = {-0.22, 0, -0.28, 0.22, 1.30, 0.28},
+		box = {-0.24, 0, -0.45, 0.24, 1.55, 0.45},
 		scale = 1.0, hp = 6, speed = 0.7, gravity = 10, wader = true,
 		walk = {2, 6}, idle = {3, 10},
 		drops = {"mcl_mobitems:feather", "mcl_dye:pink"},

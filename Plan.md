@@ -11,7 +11,7 @@ auf **Luanti 5.10**.
 |---|------|-----|--------|---------|
 | 1 | Extra Zoo: fünf friedliche Tiere (Kristallhase, Bernsteinschildkröte, Leuchtfalter, Neonpinguin, Wolkenschaf) | Kreaturen | fertig | eigene .obj-Modelle, eigene einfache KI, `/zoo`-Befehl |
 | 2 | Elementdrachen: Feuer, Wasser, Erde, Luft | Kreaturen mit Fähigkeiten | fertig | `.obj`-Modelle + Partikel, Feuerstrahl, Wasserstrahl (löscht Feuer), Erdstampfer, Windstoß, `/drachen`-Befehl |
-| 3 | Tiere: Hai, Mini-Schildkröte, Flamingo, große Eidechse | Kreaturen mit Spawn-Eiern | fertig | nur per Ei aus dem Inventar spawnbar (kein Spawn beim Weltstart), Eier craftbar, `/tiere`-Befehl |
+| 3 | Tiere: Hai, Mini-Schildkröte, Flamingo, große Eidechse | Kreaturen mit Spawn-Eiern | fertig | nur per Ei aus dem Inventar spawnbar (kein Spawn beim Weltstart), Eier craftbar, `/tiere`-Befehl; Modelle im Klotz-Stil der Mineclonia-Mobs (Cuboide + 64x64-Pixelart) |
 
 Offene Fragen, die pro Idee geklärt werden müssen:
 

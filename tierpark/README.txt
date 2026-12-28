@@ -35,8 +35,9 @@ EINSTELLUNGEN
                             rueckwaerts laufen (Standard: aus)
 
 TECHNIK
-  Eigene .obj-Modelle (10 Einheiten = 1 Block, Fuesse auf y=0) und
-  256x256-Texturatlanten, keine Abhaengigkeit von der Mobs-API. Der Hai
+  Eigene .obj-Modelle im Klotz-Stil der Mineclonia-Mobs: nur achsenparallele
+  Cuboide (10 Einheiten = 1 Block, Fuesse auf y=0) und 64x64-Pixelart-Atlas
+  mit 16x16-Feldern, keine Abhaengigkeit von der Mobs-API. Der Hai
   braucht Wasser; auf dem Trockenen zappelt er nur. Die Modelle schauen
   nach +z wie alle Entities in diesem Repo.
 

@@ -59,7 +59,7 @@ tools/             asset generator, model previewer, headless test runner
 ```
 
 Model and texture generation is scripted: `tools/gen_elementdrachen_skin.py` (dragons),
-`tools/gen_tiere_assets.py` (tierpark) on top of the shared lofting kit `tools/meshkit.py`
+`tools/gen_tiere_assets.py` (tierpark, cuboid/pixel-art style) on top of `tools/boxkit.py`
 writes the `.obj` meshes and the 64×64 texture atlases, `tools/preview_models.py` renders
 turnaround sheets with a small software rasterizer so the shapes can be checked without a
 graphical client.
